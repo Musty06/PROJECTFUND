@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Project Details - Project Portal{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Project Details</h3>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <strong>Project Code:</strong><br>{{ project.project_code }}
+            </div>
+            <div class="col-md-8">
+                <strong>Project Title:</strong><br>{{ project.project_title }}
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <strong>Date of Allocation:</strong><br>{{ project.date_of_allocation }}
+            </div>
+            <div class="col-md-4">
+                <strong>Date of Completion:</strong><br>{{ project.date_of_completion }}
+            </div>
+            <div class="col-md-4">
+                <strong>Delivery Period:</strong><br>{{ project.delivery_period }}
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <strong>Project Type:</strong><br>{{ project.project_type }}
+            </div>
+            <div class="col-md-4">
+                <strong>Contractor Name:</strong><br>{{ project.contractor_name }}
+            </div>
+            <div class="col-md-4">
+                <strong>Contractor Address:</strong><br>{{ project.contractor_address }}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <strong>Project Description:</strong><br>
+            <p>{{ project.project_description }}</p>
+        </div>
+
+        <div class="mb-3">
+            <strong>Funding Breakdown:</strong><br>
+            <p>{{ project.project_funding_breakdown }}</p>
+        </div>
+
+        {% if project.starting_phase_image %}
+        <div class="mb-3">
+            <strong>Starting Phase Image:</strong><br>
+            <img src="{{ url_for('static', filename='uploads/' ~ project.starting_phase_image) }}" class="img-thumbnail" width="200">
+        </div>
+        {% endif %}
+
+        {% if project.middle_phase_image %}
+        <div class="mb-3">
+            <strong>Middle Phase Image:</strong><br>
+            <img src="{{ url_for('static', filename='uploads/' ~ project.middle_phase_image) }}" class="img-thumbnail" width="200">
+        </div>
+        {% endif %}
+
+        {% if project.completion_stage %}
+        <div class="mb-3">
+            <strong>Completion Stage Image:</strong><br>
+            <img src="{{ url_for('static', filename='uploads/' ~ project.completion_stage) }}" class="img-thumbnail" width="200">
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-link mt-3">Back to Dashboard</a>
+{% endblock %}

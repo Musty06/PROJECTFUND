@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Add User - Project Portal{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Add New User</h3>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+        {{ form.username.label(class="form-label") }}
+        {{ form.username(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.confirm.label(class="form-label") }}
+        {{ form.confirm(class="form-control") }}
+    </div>
+    <div class="d-grid">
+        {{ form.submit(class="btn btn-primary") }}
+    </div>
+</form>
+<a href="{{ url_for('dashboard') }}" class="btn btn-link mt-3">Back to Dashboard</a>
+{% endblock %}
